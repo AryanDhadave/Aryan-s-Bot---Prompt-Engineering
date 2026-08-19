@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aryan's Bot | Prompt Engineering Guide</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <div class="bg-grid"></div>
+
+  <div class="app-container">
+    <!-- ONBOARDING MODAL -->
+    <div id="onboarding-screen" class="glass-card modal">
+      <div class="bot-badge">AI Assistant</div>
+      <h1>Welcome to <span>Aryan's Bot</span></h1>
+      <p class="subtitle">Interactive Q&amp;A on Chatbot Usage &amp; Limitations in Prompt Engineering</p>
+      
+      <form id="login-form">
+        <div class="input-group">
+          <label for="user-name">Your Name</label>
+          <input type="text" id="user-name" placeholder="e.g. Sarah Connor" required />
+        </div>
+
+        <div class="input-group">
+          <label for="user-email">Your Email</label>
+          <input type="email" id="user-email" placeholder="e.g. sarah@example.com" required />
+        </div>
+
+        <button type="submit" class="btn-primary">Start Chatting &rarr;</button>
+      </form>
+    </div>
+
+    <!-- CHAT INTERFACE (Hidden initially) -->
+    <div id="chat-screen" class="glass-card chat-wrapper hidden">
+      <header class="chat-header">
+        <div class="header-left">
+          <div class="status-indicator"></div>
+          <div>
+            <h2>Aryan's Bot</h2>
+            <p id="user-greeting">Online</p>
+          </div>
+        </div>
+        <span class="topic-tag">Prompt Engg v1.0</span>
+      </header>
+
+      <div class="chat-messages" id="messages-container">
+        <!-- Messages appended dynamically -->
+      </div>
+
+      <!-- Quick Suggestion Chips -->
+      <div class="chips-container" id="chips-container">
+        <button class="chip" onclick="sendSuggested('What are LLM Hallucinations?')">🚨 AI Hallucinations</button>
+        <button class="chip" onclick="sendSuggested('Zero-Shot vs Few-Shot Prompting')">⚡ Zero vs Few-Shot</button>
+        <button class="chip" onclick="sendSuggested('What is Context Window Limitation?')">🧠 Context Limits</button>
+        <button class="chip" onclick="sendSuggested('How to avoid AI Bias & Jailbreaks?')">🛡️ Bias & Jailbreaks</button>
+        <button class="chip" onclick="sendSuggested('Explain Chain-of-Thought (CoT)')">🔗 Chain-of-Thought</button>
+      </div>
+
+      <form id="chat-form" class="chat-input-area">
+        <input type="text" id="user-input" placeholder="Ask about prompt engineering, limitations, or techniques..." autocomplete="off" required />
+        <button type="submit" class="btn-send">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
